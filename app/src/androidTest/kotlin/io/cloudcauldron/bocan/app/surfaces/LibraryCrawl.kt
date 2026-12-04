@@ -102,6 +102,9 @@ class LibraryCrawl : CrawlTest(FixtureProfile.PairedLibrary) {
             Step(E2ETags.Library.ALPHABET_LETTER, Tap, Visible(E2ETags.Rows.GENRE, "Ambient"), row = "A")
         )
 
+        // The library keeps its tab across the bottom bar, so it comes back on Genres, the last tab
+        // the rails left it on. The tab row scrolls to keep the selected tab in view, which puts
+        // Songs (the first tab) off the left edge, so Genres is the marker for the return.
         private fun shuffleAndChrome() = listOf(
             Step(E2ETags.Library.SHUFFLE_ALL, Tap, PlayerState(playing = true, mediaIdPrefix = "track:")),
             Step(E2ETags.MiniPlayer.PLAY_PAUSE, Tap, PlayerState(playing = false)),
@@ -110,7 +113,7 @@ class LibraryCrawl : CrawlTest(FixtureProfile.PairedLibrary) {
             Step(E2ETags.Nav.PODCASTS, Tap, Navigated("podcasts", E2ETags.Podcasts.SHOWS_GRID)),
             Step(E2ETags.Nav.SEARCH, Tap, Navigated("search", E2ETags.Search.FIELD)),
             Step(E2ETags.Nav.SETTINGS, Tap, Navigated("settings", E2ETags.Settings.SYNC)),
-            Step(E2ETags.Nav.LIBRARY, Tap, Navigated("library", E2ETags.Library.TAB_SONGS))
+            Step(E2ETags.Nav.LIBRARY, Tap, Navigated("library", E2ETags.Library.TAB_GENRES))
         )
     }
 }
