@@ -117,6 +117,6 @@ internal class FakeSearchDao(
     }
 
     private companion object {
-        val TERM = Regex("\"((?:[^\"]|\"\")*)\"\\*")
+        val TERM = Regex(""""((?:[^"]|"")*)"\*""")
     }
 }

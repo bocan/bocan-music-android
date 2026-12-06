@@ -8,10 +8,10 @@ package io.cloudcauldron.bocan.app.podcasts
  * http(s) links are preserved. A pure function so it is unit tested as if hostile.
  */
 object ShowNotesSanitizer {
-    private val SCRIPT_OR_STYLE = Regex("(?is)<(script|style)\\b[^>]*>.*?</\\1\\s*>")
+    private val SCRIPT_OR_STYLE = Regex("""(?is)<(script|style)\b[^>]*>.*?</\1\s*>""")
     private val COMMENT = Regex("(?s)<!--.*?-->")
-    private val EVENT_HANDLER = Regex("(?i)\\son\\w+\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)")
-    private val JS_URI = Regex("(?i)(href|src)\\s*=\\s*[\"']\\s*javascript:[^\"']*[\"']")
+    private val EVENT_HANDLER = Regex("""(?i)\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""")
+    private val JS_URI = Regex("""(?i)(href|src)\s*=\s*["']\s*javascript:[^"']*["']""")
 
     fun sanitize(html: String): String = html
         .replace(SCRIPT_OR_STYLE, "")

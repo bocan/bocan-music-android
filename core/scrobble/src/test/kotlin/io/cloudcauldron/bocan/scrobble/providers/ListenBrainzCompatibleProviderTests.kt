@@ -31,7 +31,7 @@ class ListenBrainzCompatibleProviderTests {
     fun `a single listen submits with a bearer token`() = runTest {
         MockWebServer().use { server ->
             server.start()
-            server.enqueue(MockResponse.Builder().code(200).body("{\"status\":\"ok\"}").build())
+            server.enqueue(MockResponse.Builder().code(200).body("""{"status":"ok"}""").build())
             val store = FakeTokenStore(mapOf(TokenKeys.LISTENBRAINZ_TOKEN to "TK"))
 
             val outcome = listenBrainz(server, store).scrobble(listOf(play(1))).single().outcome
@@ -41,8 +41,8 @@ class ListenBrainzCompatibleProviderTests {
             assertEquals("Token TK", recorded.headers["Authorization"])
             assertEquals("/1/submit-listens", recorded.target)
             val body = recorded.body?.utf8().orEmpty()
-            assertTrue(body.contains("\"listen_type\":\"single\""))
-            assertTrue(body.contains("\"track_name\":\"Track 1\""))
+            assertTrue(body.contains(""""listen_type":"single""""))
+            assertTrue(body.contains(""""track_name":"Track 1""""))
             assertTrue(body.contains("\"listened_at\""))
         }
     }
@@ -54,7 +54,7 @@ class ListenBrainzCompatibleProviderTests {
             server.enqueue(MockResponse.Builder().code(200).body("{}").build())
             listenBrainz(server, FakeTokenStore(mapOf(TokenKeys.LISTENBRAINZ_TOKEN to "TK"))).updateNowPlaying(play(1))
             val body = server.takeRequest().body?.utf8().orEmpty()
-            assertTrue(body.contains("\"listen_type\":\"playing_now\""))
+            assertTrue(body.contains(""""listen_type":"playing_now""""))
             assertTrue(!body.contains("listened_at"))
         }
     }

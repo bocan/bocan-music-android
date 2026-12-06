@@ -81,9 +81,11 @@ class SearchDaoTests {
     @Test
     fun `match expression quotes each term with a prefix star`() {
         assertEquals("\"only\"*", ftsMatchExpression("only"))
-        assertEquals("\"only\"* \"shallow\"*", ftsMatchExpression(" only  shallow "))
+        assertEquals(""""only"* "shallow"*""", ftsMatchExpression(" only  shallow "))
         assertEquals("\"don't\"*", ftsMatchExpression("don't"))
-        assertEquals("\"\"\"quoted\"\"\"*", ftsMatchExpression("\"quoted\""))
+        // A raw string cannot hold three quotes in a row, so build them.
+        val tripleQuote = "\"".repeat(3)
+        assertEquals("${tripleQuote}quoted$tripleQuote*", ftsMatchExpression("\"quoted\""))
         assertNull(ftsMatchExpression("   "))
     }
 
@@ -133,7 +135,7 @@ class SearchDaoTests {
 
     @Test
     fun `like pattern escapes wildcards and the escape character`() {
-        assertEquals("%a\\%b\\_c\\\\d%", likeContainsPattern(" a%b_c\\d "))
+        assertEquals("""%a\%b\_c\\d%""", likeContainsPattern(" a%b_c\\d "))
         assertNull(likeContainsPattern("%_"))
     }
 }

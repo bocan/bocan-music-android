@@ -58,7 +58,7 @@ class LastFmProviderTests {
     fun `lastfm error code 9 is auth-expired`() = runTest {
         MockWebServer().use { server ->
             server.start()
-            server.enqueue(MockResponse.Builder().code(200).body("{\"error\":9,\"message\":\"Invalid session key\"}").build())
+            server.enqueue(MockResponse.Builder().code(200).body("""{"error":9,"message":"Invalid session key"}""").build())
             val store = FakeTokenStore(mapOf(TokenKeys.LAST_FM_SESSION to "SESSION"))
             assertEquals(SubmissionOutcome.AuthExpired, provider(server, store).scrobble(listOf(play(1))).single().outcome)
         }
@@ -68,7 +68,7 @@ class LastFmProviderTests {
     fun `lastfm error code 16 is retryable`() = runTest {
         MockWebServer().use { server ->
             server.start()
-            server.enqueue(MockResponse.Builder().code(200).body("{\"error\":16,\"message\":\"temporary\"}").build())
+            server.enqueue(MockResponse.Builder().code(200).body("""{"error":16,"message":"temporary"}""").build())
             val store = FakeTokenStore(mapOf(TokenKeys.LAST_FM_SESSION to "SESSION"))
             assertTrue(provider(server, store).scrobble(listOf(play(1))).single().outcome is SubmissionOutcome.Retry)
         }
@@ -86,7 +86,7 @@ class LastFmProviderTests {
     fun `completing auth stores the session key and username`() = runTest {
         MockWebServer().use { server ->
             server.start()
-            server.enqueue(MockResponse.Builder().code(200).body("{\"session\":{\"name\":\"alice\",\"key\":\"THE_SK\"}}").build())
+            server.enqueue(MockResponse.Builder().code(200).body("""{"session":{"name":"alice","key":"THE_SK"}}""").build())
             val store = FakeTokenStore()
             provider(server, store).completeAuth("token")
             assertEquals("THE_SK", store.get(TokenKeys.LAST_FM_SESSION))

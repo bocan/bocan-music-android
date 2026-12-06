@@ -44,7 +44,7 @@ class LogRedactionTests {
     fun `a credential never appears in provider logs`() = runTest {
         MockWebServer().use { server ->
             server.start()
-            server.enqueue(MockResponse.Builder().code(200).body("{\"session\":{\"name\":\"alice\",\"key\":\"$secretKey\"}}").build())
+            server.enqueue(MockResponse.Builder().code(200).body("""{"session":{"name":"alice","key":"$secretKey"}}""").build())
             server.enqueue(MockResponse.Builder().code(200).body("{\"scrobbles\":{}}").build())
             val dispatcher = UnconfinedTestDispatcher()
             val http = ScrobbleHttp(OkHttpClient(), CoroutineDispatchers(io = dispatcher, default = dispatcher))
