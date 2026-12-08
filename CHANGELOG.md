@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.1](https://github.com/bocan/bocan-music-android/compare/v0.6.0...v0.6.1) (2026-12-08)
+
+
+### Fixed
+
+* **deps:** update dependency androidx.compose:compose-bom to v2026.12.00 ([af5bb6e](https://github.com/bocan/bocan-music-android/commit/af5bb6e19d0d7ca879fc17e1da641dc8fbf5b108))
+* **deps:** update detekt to v2.0.0-alpha.7 ([883dbc8](https://github.com/bocan/bocan-music-android/commit/883dbc8a05af0bcf39a656503617cc3f2ef38365))
+
 ## [0.6.0](https://github.com/bocan/bocan-music-android/compare/v0.5.0...v0.6.0) (2026-11-26)
 
 
