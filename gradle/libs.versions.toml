@@ -36,7 +36,7 @@ turbine = "1.2.1"
 # detekt 1.x crashes when Gradle runs on JDK 25 and will not be fixed (detekt/detekt#9772);
 # JDK 25 support exists only in the 2.0 line. Move to 2.0.0 stable once it ships.
 detekt = "2.0.0-alpha.7"
-ktlintGradle = "14.2.0"
+ktlintGradle = "15.0.0"
 kover = "0.9.11"
 
 [libraries]
