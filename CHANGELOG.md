@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.6.1](https://github.com/bocan/bocan-music-android/compare/v0.6.0...v0.6.1) (2026-12-31)
+
+
+### Fixed
+
+* **deps:** update dependency androidx.activity:activity-compose to v1.13.1 ([5bf6090](https://github.com/bocan/bocan-music-android/commit/5bf6090e95b72208fb2586a60a9229708ea10844))
+* **deps:** update dependency androidx.compose:compose-bom to v2026.12.00 ([af5bb6e](https://github.com/bocan/bocan-music-android/commit/af5bb6e19d0d7ca879fc17e1da641dc8fbf5b108))
+* **deps:** update dependency androidx.core:core-ktx to v1.20.0 ([05eb638](https://github.com/bocan/bocan-music-android/commit/05eb638d49581e22d668b00bf0103e8be5067092))
+* **deps:** update dependency io.coil-kt.coil3:coil-compose to v3.7.0 ([776d314](https://github.com/bocan/bocan-music-android/commit/776d314218255456754e6a98f378fb6d45690334))
+* **deps:** update detekt to v2.0.0-alpha.7 ([883dbc8](https://github.com/bocan/bocan-music-android/commit/883dbc8a05af0bcf39a656503617cc3f2ef38365))
+* **deps:** update media3 to v1.11.2 ([7eb89e1](https://github.com/bocan/bocan-music-android/commit/7eb89e14a7e7cb666c6a51ed4533ae3216df3bb3))
+
 ## [0.6.0](https://github.com/bocan/bocan-music-android/compare/v0.5.0...v0.6.0) (2026-11-26)
 
 
